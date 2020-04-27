@@ -44,31 +44,20 @@ public class persistenceFile extends HttpServlet{
   public void doPost (HttpServletRequest request, HttpServletResponse response)
      throws ServletException, IOException
   {
-     // String bestPizza = request.getParameter(Data.BESTPIZZA.name());
-     // String serviceSpeedManhattan = request.getParameter(Data.SPEEDMANHATTAN.name());
-     // String serviceSpeedBlaze = request.getParameter(Data.SPEEDBLAZE.name());
-     // String bestLocation = request.getParameter(Data.BESTLOCATION.name());
-     //
+     String name = request.getParameter(Data.NAME.name());
+     String age = request.getParameter(Data.AGE.name());
+     String sex = request.getParameter(Data.SEX.name()); //added for exercise
+
      String error = "";
-     // if(bestPizza == null){
-     //   error= "<li>Best Pizza Place is required</li>";
-     //   name = "";
-     // }
-     //
-     // if(serviceSpeedManhattan == null){
-     //   error= "<li>The service speed at manhattan is required</li>";
-     //   name = "";
-     // }
-     //
-     // if(serviceSpeedBlaze == null){
-     //   error= "<li>The service speed at blaze is required</li>";
-     //   name = "";
-     // }
-     //
-     // if(bestLocation == null){
-     //   error= "<li>The best location for food is required</li>";
-     //   name = "";
-     // } else{
+     if(name == null){
+       error= "<li>Name is required</li>";
+       name = "";
+     }
+
+     if(age == null){
+       error+= "<li>Age is required.<li>";
+       age = "";
+     }else{
           try{
             Integer ageInteger =new Integer(age);
             if(ageInteger<1){
@@ -84,7 +73,7 @@ public class persistenceFile extends HttpServlet{
             error+= "<li>Age must be an integer greater than 0.</li>";
             age = "";
           }
-     // }
+     }
 
      //added in for exercise
      if(sex == null){
