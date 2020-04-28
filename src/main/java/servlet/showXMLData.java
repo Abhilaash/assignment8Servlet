@@ -86,7 +86,8 @@ public class showXMLData extends HttpServlet{
             NodeList manhattanElements = getNodeList(doc, "serviceSpeedManhattan");
             NodeList blazeElements = getNodeList(doc, "serviceSpeedBlaze");
             NodeList bestLocationElements = getNodeList(doc, "bestLocation");
-            System.out.println("There are this many elements " + bestPizzaElements.item(0).getChildNodes().getLength());
+            System.out.println("There are this many items" + bestPizzaElements.getLength());
+            System.out.println("There are this many elements in item 0" + bestPizzaElements.item(0).getChildNodes().getLength());
             while(bestPizzaElements.getLength() > 0 && bestPizzaElements.item(0).hasChildNodes()) {
               if(bestPizzaElements.getLength() > 0 && bestPizzaElements.item(0).hasChildNodes()) {
                 bestPizza = bestPizzaElements.item(0).removeChild(bestPizzaElements.item(0).getFirstChild()).getNodeValue();
