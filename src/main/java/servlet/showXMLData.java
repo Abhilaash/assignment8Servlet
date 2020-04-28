@@ -37,10 +37,10 @@ public class showXMLData extends HttpServlet{
   private String serviceSpeedBlaze = null;
   private String bestLocation = null;
   private ArrayList<String> entries;
-  private HashMap<String, Integer> bestPizzaResponses = new HashMap();
-  private HashMap<String, Integer> manhattanSpeedResponses = new HashMap();
-  private HashMap<String, Integer> blazeSpeedResponses = new HashMap();
-  private HashMap<String, Integer> bestLocationResponses = new HashMap();
+  private HashMap<String, Integer> bestPizzaResponses;
+  private HashMap<String, Integer> manhattanSpeedResponses;
+  private HashMap<String, Integer> blazeSpeedResponses;
+  private HashMap<String, Integer> bestLocationResponses;
 
 
   /** *****************************************************
@@ -65,6 +65,10 @@ public class showXMLData extends HttpServlet{
 
   public boolean readXML(String xml) {
         entries = new ArrayList<String>();
+        bestPizzaResponses = new HashMap();
+        manhattanSpeedResponses = new HashMap();
+        blazeSpeedResponses = new HashMap();
+        bestLocationResponses = new HashMap();
 
         Document dom;
 
@@ -193,7 +197,7 @@ public class showXMLData extends HttpServlet{
 
         totalCount += manhattanSpeedResponses.get(x);
     }
-    averageWaitManhattan = averageWaitManhattan / totalCount;
+    averageWaitManhattan = (averageWaitManhattan / totalCount);
 
     double averageWaitBlaze = 0;
     totalCount = 0;
@@ -213,7 +217,7 @@ public class showXMLData extends HttpServlet{
 
         totalCount += blazeSpeedResponses.get(x);
     }
-    averageWaitBlaze = averageWaitBlaze / totalCount;
+    averageWaitBlaze = (averageWaitBlaze / totalCount);
 
     highestNum = 0;
     for (String x : bestLocationResponses.keySet()) {
@@ -224,8 +228,8 @@ public class showXMLData extends HttpServlet{
     }
 
     out.println(" <p> Best Place to get Pizza: " + bestPizza);
-    out.println(" <br>Average wait time at Manhattan: " + averageWaitManhattan);
-    out.println(" <br>Average wait time at Blaze: " + averageWaitBlaze);
+    out.println(" <br>Average wait time at Manhattan: " + averageWaitManhattan + " minutes");
+    out.println(" <br>Average wait time at Blaze: " + averageWaitBlaze + " minutes");
     out.println(" <br>Best Food Location: " + bestLocation + "<br></p>");
 
     out.println(" <table style=\"width:100%\">");
