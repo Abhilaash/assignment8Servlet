@@ -242,7 +242,7 @@ public class showXMLData extends HttpServlet{
         out.println("  <tr>");
       }
       out.println("   <td>"+dataValues.get(i)+"</td>");
-      if(i % 4 == 0) {
+      if(i % 4 == 3) {
         out.println("  </tr>");
       }
     }
