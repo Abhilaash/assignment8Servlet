@@ -74,10 +74,13 @@ public class echo extends HttpServlet{
                 System.out.println("Node value is " + bestPizzaElements.item(0).getNodeType());
                 System.out.println("Is this being seen is value is " + bestPizzaElements.item(0).getFirstChild().getNodeValue());
                 bestPizza = bestPizzaElements.item(0).removeChild(bestPizzaElements.item(0).getFirstChild()).getNodeValue();
-                System.out.println(bestPizza);
+                System.out.println("Breaks 1");
                 ele = tempdoc.createElement("bestPizza");//makes element with name
+                System.out.println("Breaks 2");
                 ele.appendChild(tempdoc.createTextNode(bestPizza));
+                System.out.println("Breaks 3");
                 baseEle.appendChild(ele);
+                System.out.println("Breaks 4");
               } else {
                 bestPizza = null;
               }
