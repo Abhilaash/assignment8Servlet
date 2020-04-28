@@ -76,7 +76,7 @@ public class showXMLData extends HttpServlet{
             // XML file
             dom = db.parse(xml);
             out.println("<script>
-                alert(\"Hello\nHow are you?\");
+                alert(\"Hello How are you?\");
               </script>")
 
             Element doc = dom.getDocumentElement();
