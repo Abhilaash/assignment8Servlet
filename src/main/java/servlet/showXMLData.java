@@ -244,7 +244,7 @@ public class showXMLData extends HttpServlet{
 
     highestNum = 0;
     for (String x : bestLocationResponses.keySet()) {
-      if(bestLocationResponses.get(x) > highestNum) {
+      if((bestLocationResponses.get(x) > highestNum) && (x != " ")) {
         highestNum = bestLocationResponses.get(x);
         bestLocation = x;
       }
