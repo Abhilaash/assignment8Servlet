@@ -51,21 +51,21 @@ public class echo extends HttpServlet{
          ele = doc.createElement("");
          ele.appendChild(doc.createTextNode());
          baseEle.appendChild(ele);
-         
+
          ele = doc.createElement("");
          ele.appendChild(doc.createTextNode());
          baseEle.appendChild(ele);
-         
+
          doc.appendChild(baseEle);
-         
+
          //output to file
          Transformer t = TransformerFactory.newInstance().newTransformer();
          t.setOutputPorperty(OutputKeys.INDENT, "yes");//indents
          DOMSource src = new DOMSource(doc);
-         
+
          StreamResults file = new StreamResult(new File("location/entries.xml"));//makes new file
          t.transform(source, file);//write data
-         */   
+         */
 
          Map<String, String> data = new HashMap<String, String>();
 
@@ -123,16 +123,18 @@ public class echo extends HttpServlet{
          out.print(new Gson().toJson(data));
          out.flush();
          out.close();
-         
+
          //xml stuffs
          doc.appendChild(baseEle);
-         
+
          //output to file
          Transformer t = TransformerFactory.newInstance().newTransformer();
          t.setOutputProperty(OutputKeys.INDENT, "yes");//indents
+         t.setOutputProperty(OutputKeys.METHOD, "xml");
+         t.setOutputProperty(OutputKeys.ENCODING, "UTF-8");
          DOMSource src = new DOMSource(doc);
-         
-         StreamResult file = new StreamResult(new File("https://github.com/Abhilaash/assignment8Servlet/blob/master/src/main/java/servlet/entries.xml"));//makes new file
+
+         StreamResult file = new StreamResult(new File("/entries.xml"));//makes new file
          t.transform(src, file);//write data
       }catch (Exception e){
          //oops
