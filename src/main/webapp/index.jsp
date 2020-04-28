@@ -24,6 +24,7 @@
 <button onclick="window.location.assign(servletURL4);"> Try the in-class exercise (4/14) persistence file servlet </button>
 <button onclick="window.location.assign(servletURL5);"> Try the attribute servlet </button>
 <button onclick="window.location.assign(servletURL6);"> Try the echo page </button>
-    
+<button onclick="window.location.assign(servletURL6);"> Try the XML File Persistence Page </button>
+
 </body>
 </html>
