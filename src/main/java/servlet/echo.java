@@ -210,6 +210,7 @@ public class echo extends HttpServlet{
        try {
            // parse using the builder to get the DOM mapping of the
            // XML file
+          DocumentBuilderFactory dbf = DocumentBuilderFactory.newInstance();
           DocumentBuilder db = dbf.newDocumentBuilder();
           doc = db.parse(filename);
 
