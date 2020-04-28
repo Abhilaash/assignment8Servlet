@@ -52,7 +52,7 @@ public class showXMLData extends HttpServlet{
          throws ServletException, IOException{
      response.setContentType("text/html");
      PrintWriter out = response.getWriter();
-     if(readXML(RESOURCE_FILE)) {
+     if(readXML(out, RESOURCE_FILE)) {
        PrintHead(out);
        PrintBody(out, entries);
        PrintTail(out);
@@ -63,7 +63,7 @@ public class showXMLData extends HttpServlet{
      }
   }
 
-  public boolean readXML(String xml) {
+  public boolean readXML(PrintWriter out, String xml) {
         entries = new ArrayList<String>();
 
         Document dom;
