@@ -48,9 +48,9 @@ public class echo extends HttpServlet{
          Element baseEle = doc.createElement("Form");//root element
 
          //check if we already have information in the entries.xml, then proceed to extract and re-add the information
-         if(readEntries("entries.xml")) {}
+         if(readEntries("entries.xml")) {
 
-           for (int i = 0 i < entries.size(); i++) {
+           for (int i = 0; i < entries.size(); i++) {
              if(i % 4 == 0) {
                ele = doc.createElement("bestPizza");
                ele.appendChild(doc.createTextNode(entries.get(i)));
@@ -166,7 +166,7 @@ public class echo extends HttpServlet{
           System.out.println(xmlString);
           bw.flush();
           bw.close();
-      }catch (Exception e){
+      } catch (Exception e){
          //oops
       }
     }
