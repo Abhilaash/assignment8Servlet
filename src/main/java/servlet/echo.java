@@ -69,6 +69,7 @@ public class echo extends HttpServlet{
             NodeList blazeElements = getNodeList(tempele, "serviceSpeedBlaze");
             NodeList bestLocationElements = getNodeList(tempele, "bestLocation");
             System.out.println("Best Pizza Elements Length " + bestPizzaElements.getLength());
+            System.out.println(bestPizzaElements.toString());
             while(bestPizzaElements.getLength() > 0 && bestPizzaElements.item(0).hasChildNodes()) {
               System.out.println("Hello1");
               if(bestPizzaElements.getLength() > 0 && bestPizzaElements.item(0).hasChildNodes()) {
