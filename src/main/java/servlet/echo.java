@@ -103,7 +103,7 @@ public class echo extends HttpServlet{
                data.put(key, parameter);
                if(flag == 1){
                   //xml
-                  ele.appendChild(doc.createTextNode(""));
+                  ele.appendChild(doc.createTextNode(" "));
                   baseEle.appendChild(ele);
                }
                else{
@@ -118,7 +118,7 @@ public class echo extends HttpServlet{
                   parameter = "Please Select an option!";
                   data.put(key, parameter);
                   //xml
-                  ele.appendChild(doc.createTextNode(""));//empty string
+                  ele.appendChild(doc.createTextNode(" "));//empty string
                   baseEle.appendChild(ele);
                }
                else{
