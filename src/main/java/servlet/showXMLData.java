@@ -11,6 +11,7 @@ import java.io.PrintWriter;
 import java.io.PrintWriter;
 import java.io.IOException;
 import java.io.FileNotFoundException;
+import java.util.ArrayList;
 
 import javax.xml.parsers.*;
 import javax.xml.transform.*;
@@ -153,7 +154,7 @@ public class showXMLData extends HttpServlet{
           if(i % 4 == 0) {
             out.println("  <tr>");
           }
-          out.println("   <td>"+entries.get(index)+"</td>");
+          out.println("   <td>"+entries.get(i)+"</td>");
           if(i % 4 == 0) {
             out.println("  </tr>");
           }
