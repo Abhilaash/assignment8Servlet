@@ -77,21 +77,21 @@ public class echo extends HttpServlet{
                String parameter = parameterMap.get(key)[0].toLowerCase();
                if(parameter.equals("null")){
                   parameter = "Please Select an option!";
-                  flag = 1
+                  flag = 1;
                }
                else if(parameter.length() > 15){
                   parameter = "Cannot have more than 15 characters!";
-                  flag = 1
+                  flag = 1;
                }
                else if(parameter.contains("fuck") || parameter.contains("shit") || parameter.contains("hell") || parameter.contains("damn")){
                   parameter = "Cannot have bad words!";
-                  flag = 1
+                  flag = 1;
                }
                else if(parameter.contains("gmu")){parameter = "G M U WHAAAAT!";}//fun secret phrase trigger!
                data.put(key, parameter);
                if(flag == 1){
                   //xml
-                  ele.appendChild(doc.createTextNode());
+                  ele.appendChild(doc.createTextNode(""));
                   baseEle.appendChild(ele);
                }
                else{
@@ -106,7 +106,7 @@ public class echo extends HttpServlet{
                   parameter = "Please Select an option!";
                   data.put(key, parameter);
                   //xml
-                  ele.appendChild(doc.createTextNode());//empty string
+                  ele.appendChild(doc.createTextNode(""));//empty string
                   baseEle.appendChild(ele);
                }
                else{
