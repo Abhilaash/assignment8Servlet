@@ -162,7 +162,7 @@ public class showXMLData extends HttpServlet{
    *  Prints the <BODY> of the HTML page
   ********************************************************* */
   private void PrintBody (PrintWriter out, ArrayList<String> dataValues){
-    out.println("<body onLoad=\"setFocus()\">");
+    out.println("<body>");
     out.println("<p>");
     out.println("All of the information submitted on the <a href = \"https://swe432-assign8react.herokuapp.com\">React JS front end</a>");
     out.println("</p>");
