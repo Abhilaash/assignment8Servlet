@@ -82,10 +82,10 @@ public class showXMLData extends HttpServlet{
             dom = db.parse(xml);
 
             Element doc = dom.getDocumentElement();
-            NodeList<Element> bestPizzaElements = getNodeList(doc, "bestPizza");
-            NodeList<Element> manhattanElements = getNodeList(doc, "serviceSpeedManhattan");
-            NodeList<Element> blazeElements = getNodeList(doc, "serviceSpeedBlaze");
-            NodeList<Element> bestLocationElements = getNodeList(doc, "bestLocation");
+            NodeList bestPizzaElements = getNodeList(doc, "bestPizza");
+            NodeList manhattanElements = getNodeList(doc, "serviceSpeedManhattan");
+            NodeList blazeElements = getNodeList(doc, "serviceSpeedBlaze");
+            NodeList bestLocationElements = getNodeList(doc, "bestLocation");
             for(int x = 0; x < bestPizzaElements.size(); x++) {
               if(bestPizzaElements.getLength() > 0 && bestPizzaElements.item(0).hasChildNodes()) {
                 bestPizza = bestPizzaElements.item(0).removeChild(bestPizzaElements.item(0).getFirstChild()).getNodeValue();
@@ -294,7 +294,7 @@ public class showXMLData extends HttpServlet{
      out.println("</html>");
   }
 
-  private NodeList<Element> getNodeList(Element doc, String tag) {
+  private NodeList getNodeList(Element doc, String tag) {
     NodeList nl;
     nl = doc.getElementsByTagName(tag);
     return nl;
