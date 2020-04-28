@@ -129,11 +129,11 @@ public class echo extends HttpServlet{
          
          //output to file
          Transformer t = TransformerFactory.newInstance().newTransformer();
-         t.setOutputPorperty(OutputKeys.INDENT, "yes");//indents
+         t.setOutputProperty(OutputKeys.INDENT, "yes");//indents
          DOMSource src = new DOMSource(doc);
          
-         StreamResults file = new StreamResult(new File("https://github.com/Abhilaash/assignment8Servlet/blob/master/src/main/java/servlet/entries.xml"));//makes new file
-         t.transform(source, file);//write data
+         StreamResult file = new StreamResult(new File("https://github.com/Abhilaash/assignment8Servlet/blob/master/src/main/java/servlet/entries.xml"));//makes new file
+         t.transform(src, file);//write data
       }catch (Exception e){
          //oops
       }
