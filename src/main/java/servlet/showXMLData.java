@@ -228,13 +228,13 @@ public class showXMLData extends HttpServlet{
     out.println(" <br>Average wait time at Blaze: " + averageWaitBlaze);
     out.println(" <br>Best Food Location: " + bestLocation + "<br></p>");
 
-    out.println(" <table>");
+    out.println(" <table style=\"width:100%\">");
 
     out.println("  <tr>");
-    out.println("   <th>Best Pizza</th>");
-    out.println("   <th>Manhattan's Service Speed</th>");
-    out.println("   <th>Blaze Pizza's Service Speed</th>");
-    out.println("   <th>Favorite Food Place</th>");
+    out.println("   <th>Best Pizza\t</th>");
+    out.println("   <th>Manhattan's Service Speed\t</th>");
+    out.println("   <th>Blaze Pizza's Service Speed\t</th>");
+    out.println("   <th>Favorite Food Place\t</th>");
     out.println("  </tr>");
 
     for (int i = 0; i < dataValues.size(); i++) {
