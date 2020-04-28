@@ -208,7 +208,7 @@ public class echo extends HttpServlet{
       Document doc = null;
       Element ele = null;
       DocumentBuilderFactory dbf = DocumentBuilderFactory.newInstance();
-      
+
        try {
            // parse using the builder to get the DOM mapping of the
            // XML file
@@ -263,9 +263,9 @@ public class echo extends HttpServlet{
              }
           }
           return true;
-       } /*catch (ParserConfigurationException pce) {
+       } catch (ParserConfigurationException pce) {
            System.out.println(pce.getMessage());
-       }*/
+       }
        catch (SAXException se) {
           System.out.println(se.getMessage());
        } catch (IOException ioe) {
