@@ -228,11 +228,8 @@ public class echo extends HttpServlet{
 
           while(bestPizzaElements.getLength() > 0 && bestPizzaElements.item(0).hasChildNodes()) {
              if(bestPizzaElements.getLength() > 0 && bestPizzaElements.item(0).hasChildNodes()) {
-               System.out.println("Breaks 1");
                 bestPizza = bestPizzaElements.item(0).removeChild(bestPizzaElements.item(0).getFirstChild()).getNodeValue();
-                System.out.println("Breaks 2");
                 entries.add(bestPizza);
-                System.out.println("Breaks 3");
              } else {
                 bestPizza = null;
                 entries.add(" ");
