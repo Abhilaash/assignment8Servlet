@@ -83,17 +83,17 @@ public class echo extends HttpServlet{
               if(manhattanElements.getLength() > 0 && manhattanElements.item(0).hasChildNodes()) {
                 serviceSpeedManhattan = manhattanElements.item(0).removeChild(manhattanElements.item(0).getFirstChild()).getNodeValue();
                 ele = tempdoc.createElement("serviceSpeedManhattan");//makes element with name
-                ele.appendChild(doc.createTextNode(serviceSpeedManhattan));
+                ele.appendChild(tempdoc.createTextNode(serviceSpeedManhattan));
                 baseEle.appendChild(ele);
                 System.out.println(serviceSpeedManhattan);
               } else {
                 serviceSpeedManhattan = null;
               }
-              
+
               if(blazeElements.getLength() > 0 && blazeElements.item(0).hasChildNodes()) {
                 serviceSpeedBlaze = blazeElements.item(0).removeChild(blazeElements.item(0).getFirstChild()).getNodeValue();
                 ele = tempdoc.createElement("serviceSpeedBlaze");//makes element with name
-                ele.appendChild(doc.createTextNode(serviceSpeedBlaze));
+                ele.appendChild(tempdoc.createTextNode(serviceSpeedBlaze));
                 baseEle.appendChild(ele);
                 System.out.println(serviceSpeedBlaze);
               } else {
@@ -103,7 +103,7 @@ public class echo extends HttpServlet{
               if(bestLocationElements.getLength() > 0 && bestLocationElements.item(0).hasChildNodes()) {
                 bestLocation = bestLocationElements.item(0).removeChild(bestLocationElements.item(0).getFirstChild()).getNodeValue();
                 ele = tempdoc.createElement("bestLocation");//makes element with name
-                ele.appendChild(doc.createTextNode(bestLocation));
+                ele.appendChild(tempdoc.createTextNode(bestLocation));
                 baseEle.appendChild(ele);
                 System.out.println(bestLocation);
               } else {
@@ -111,9 +111,9 @@ public class echo extends HttpServlet{
               }
             }
 
-          } catch (ParserConfigurationException pce) {
+          } /*catch (ParserConfigurationException pce) {
               System.out.println(pce.getMessage());
-          } catch (SAXException se) {
+          }*/ catch (SAXException se) {
               System.out.println(se.getMessage());
           } catch (IOException ioe) {
               System.err.println(ioe.getMessage());
