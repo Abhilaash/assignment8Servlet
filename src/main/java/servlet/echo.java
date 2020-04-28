@@ -56,11 +56,12 @@ public class echo extends HttpServlet{
          File check = new File("entries.xml");
          if(check.exists()){//check if the file already exists
             System.out.println("File exists");
+            DocumentBuilder tempdb = dbf.newDocumentBuilder();
             Document tempdoc;
             try {
             // parse using the builder to get the DOM mapping of the
             // XML file
-            tempdoc = db.parse("entries.xml");
+            tempdoc = tempdb.parse("entries.xml");
 
             Element tempele = tempdoc.getDocumentElement();
 
@@ -70,7 +71,8 @@ public class echo extends HttpServlet{
             NodeList bestLocationElements = getNodeList(tempele, "bestLocation");
             while(bestPizzaElements.getLength() > 0 && bestPizzaElements.item(0).hasChildNodes()) {
               if(bestPizzaElements.getLength() > 0 && bestPizzaElements.item(0).hasChildNodes()) {
-                System.out.println("Node value is " + bestPizzaElements.item(0).getNodeValue());
+                System.out.println("Node value is " + bestPizzaElements.item(0).getNodeType());
+                System.out.println("Value is value is " + bestPizzaElements.item(0).getFirstChild().getNodeValue());
                 bestPizza = bestPizzaElements.item(0).removeChild(bestPizzaElements.item(0).getFirstChild()).getNodeValue();
                 System.out.println(bestPizza);
                 ele = tempdoc.createElement("bestPizza");//makes element with name
@@ -243,8 +245,7 @@ public class echo extends HttpServlet{
       }
 
       private NodeList getNodeList(Element doc, String tag) {//added method
-         NodeList nl;
-         nl = doc.getElementsByTagName(tag);
+         NodeList nl = doc.getElementsByTagName(tag);
          return nl;
   }
 }

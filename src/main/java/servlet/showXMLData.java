@@ -295,8 +295,7 @@ public class showXMLData extends HttpServlet{
   }
 
   private NodeList getNodeList(Element doc, String tag) {
-    NodeList nl;
-    nl = doc.getElementsByTagName(tag);
+    NodeList nl = doc.getElementsByTagName(tag);
     return nl;
   }
 }
