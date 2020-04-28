@@ -56,11 +56,11 @@ public class showXMLData extends HttpServlet{
        PrintHead(out);
        PrintBody(out, entries);
        PrintTail(out);
-     // } else {
-     //   PrintHead(out);
-     //   PrintError(out);
-     //   PrintTail(out);
-     // }
+     } else {
+       PrintHead(out);
+       PrintError(out);
+       PrintTail(out);
+     }
   }
 
   public boolean readXML(PrintWriter out, String xml) {
