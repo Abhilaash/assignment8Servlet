@@ -203,7 +203,7 @@ public class echo extends HttpServlet{
          return nl;
       }
 
-      private boolean readEntries(String filename) throws Exception e {
+      private boolean readEntries(String filename) {
         Document doc;
         Element ele = null;
         if(file.exists()){//check if the file already exists
