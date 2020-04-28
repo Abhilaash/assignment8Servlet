@@ -30,7 +30,7 @@ import javax.servlet.annotation.WebServlet;
 
 @WebServlet(name = "showXMLData", urlPatterns = {"/xmlData"})
 public class showXMLData extends HttpServlet{
-  static String RESOURCE_FILE = "entries.xml";
+  static String RESOURCE_FILE = "/entries.xml";
 
   private String bestPizza = null;
   private String serviceSpeedManhattan = null;
