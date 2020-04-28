@@ -213,7 +213,7 @@ public class showXMLData extends HttpServlet{
 
         totalCount += blazeSpeedResponses.get(x);
     }
-    averageWaitManhattan = averageWaitBlaze / totalCount;
+    averageWaitBlaze = averageWaitBlaze / totalCount;
 
     highestNum = 0;
     for (String x : bestLocationResponses.keySet()) {
