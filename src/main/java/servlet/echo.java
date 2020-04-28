@@ -137,6 +137,13 @@ public class echo extends HttpServlet{
          // StreamResult file = new StreamResult(new FileOutputStream("/entries.xml"));//makes new file
          // t.transform(src, file);//write data
          // create string from xml tree
+
+
+           TransformerFactory factory = TransformerFactory.newInstance();
+           Transformer transformer = factory.newTransformer();
+
+           transformer.setOutputProperty(OutputKeys.INDENT, "yes");
+
           StringWriter sw = new StringWriter();
           StreamResult result = new StreamResult(sw);
           DOMSource source = new DOMSource(doc);
