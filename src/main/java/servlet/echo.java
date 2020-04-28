@@ -89,7 +89,7 @@ public class echo extends HttpServlet{
               } else {
                 serviceSpeedManhattan = null;
               }
-
+              
               if(blazeElements.getLength() > 0 && blazeElements.item(0).hasChildNodes()) {
                 serviceSpeedBlaze = blazeElements.item(0).removeChild(blazeElements.item(0).getFirstChild()).getNodeValue();
                 ele = tempdoc.createElement("serviceSpeedBlaze");//makes element with name
