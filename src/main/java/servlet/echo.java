@@ -68,7 +68,6 @@ public class echo extends HttpServlet{
             NodeList manhattanElements = getNodeList(tempele, "serviceSpeedManhattan");
             NodeList blazeElements = getNodeList(tempele, "serviceSpeedBlaze");
             NodeList bestLocationElements = getNodeList(tempele, "bestLocation");
-            //while()
 
             while(bestPizzaElements.getLength() > 0 && bestPizzaElements.item(0).hasChildNodes()) {
               if(bestPizzaElements.getLength() > 0 && bestPizzaElements.item(0).hasChildNodes()) {
@@ -76,6 +75,7 @@ public class echo extends HttpServlet{
                 ele = tempdoc.createElement("bestPizza");//makes element with name
                 ele.appendChild(tempdoc.createTextNode(bestPizza));
                 baseEle.appendChild(ele);
+                System.out.println(bestPizza);
               } else {
                 bestPizza = null;
               }
@@ -85,6 +85,7 @@ public class echo extends HttpServlet{
                 ele = tempdoc.createElement("serviceSpeedManhattan");//makes element with name
                 ele.appendChild(doc.createTextNode(serviceSpeedManhattan));
                 baseEle.appendChild(ele);
+                System.out.println(serviceSpeedManhattan);
               } else {
                 serviceSpeedManhattan = null;
               }
@@ -94,6 +95,7 @@ public class echo extends HttpServlet{
                 ele = tempdoc.createElement("serviceSpeedBlaze");//makes element with name
                 ele.appendChild(doc.createTextNode(serviceSpeedBlaze));
                 baseEle.appendChild(ele);
+                System.out.println(serviceSpeedBlaze);
               } else {
                 serviceSpeedBlaze = null;
               }
@@ -103,18 +105,19 @@ public class echo extends HttpServlet{
                 ele = tempdoc.createElement("bestLocation");//makes element with name
                 ele.appendChild(doc.createTextNode(bestLocation));
                 baseEle.appendChild(ele);
+                System.out.println(bestLocation);
               } else {
                 bestLocation = null;
               }
             }
 
-        } catch (ParserConfigurationException pce) {
-            System.out.println(pce.getMessage());
-        } catch (SAXException se) {
-            System.out.println(se.getMessage());
-        } catch (IOException ioe) {
-            System.err.println(ioe.getMessage());
-        }
+          } catch (ParserConfigurationException pce) {
+              System.out.println(pce.getMessage());
+          } catch (SAXException se) {
+              System.out.println(se.getMessage());
+          } catch (IOException ioe) {
+              System.err.println(ioe.getMessage());
+          }
         }//end check if
 
 
