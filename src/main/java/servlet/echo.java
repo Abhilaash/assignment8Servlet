@@ -102,7 +102,7 @@ public class echo extends HttpServlet{
               }
               if (serviceSpeedManhattan != null) {
                   //xml
-                  ele.appendChild(doc.createTextNode(serviceSpeedManhattan));
+                  ele.appendChild(tempdoc.createTextNode(serviceSpeedManhattan));
                   baseEle.appendChild(ele);
               }
               if(blazeElements.getLength() > 0 && blazeElements.item(0).hasChildNodes()) {
@@ -113,7 +113,7 @@ public class echo extends HttpServlet{
               }
               if (serviceSpeedBlaze != null) {
                   //xml
-                  ele.appendChild(doc.createTextNode(serviceSpeedBlaze));
+                  ele.appendChild(tempdoc.createTextNode(serviceSpeedBlaze));
                   baseEle.appendChild(ele);
               }
 
@@ -125,7 +125,7 @@ public class echo extends HttpServlet{
               }
               if ( bestLocation != null) {
                   //xml
-                  ele.appendChild(doc.createTextNode(bestLocation));
+                  ele.appendChild(tempdoc.createTextNode(bestLocation));
                   baseEle.appendChild(ele);
               }
             }
