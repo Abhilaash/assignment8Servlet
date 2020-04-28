@@ -46,26 +46,99 @@ public class echo extends HttpServlet{
          DocumentBuilder db = dbf.newDocumentBuilder();
          doc = db.newDocument();
          Element baseEle = doc.createElement("Form");//root element
-         /*
-         //create the data elements to place under root
-         ele = doc.createElement("");
-         ele.appendChild(doc.createTextNode());
-         baseEle.appendChild(ele);
 
-         ele = doc.createElement("");
-         ele.appendChild(doc.createTextNode());
-         baseEle.appendChild(ele);
+         //check if we already have information in the entries.xml, then proceed to extract and re-add the information
+         String bestPizza = null;//store prev information
+         String serviceSpeedManhattan = null;
+         String serviceSpeedBlaze = null;
+         String bestLocation = null;
+         HashMap<String, Integer> bestPizzaResponses;
+         HashMap<String, Integer> manhattanSpeedResponses;
+         HashMap<String, Integer> blazeSpeedResponses;
+         HashMap<String, Integer> bestLocationResponses;
+         bestPizzaResponses = new HashMap();
+         manhattanSpeedResponses = new HashMap();
+         blazeSpeedResponses = new HashMap();
+         bestLocationResponses = new HashMap();//~~
+         
+         File check = new File("entries.xml");
+         if(check.exists()){//check if the file already exists
+            
+            Document tempdoc;
+            DocumentBuilderFactory tempdbf = DocumentBuilderFactory.newInstance();
+            try {
+            // use the factory to take an instance of the document builder
+            DocumentBuilder tempdb = dbf.newDocumentBuilder();
+            // parse using the builder to get the DOM mapping of the
+            // XML file
+            tempdoc = tempdb.parse("entries.xml");
 
-         doc.appendChild(baseEle);
+            Element tempele = tempdoc.getDocumentElement();
 
-         //output to file
-         Transformer t = TransformerFactory.newInstance().newTransformer();
-         t.setOutputPorperty(OutputKeys.INDENT, "yes");//indents
-         DOMSource src = new DOMSource(doc);
+            NodeList bestPizzaElements = getNodeList(tempele, "bestPizza");
+            NodeList manhattanElements = getNodeList(tempele, "serviceSpeedManhattan");
+            NodeList blazeElements = getNodeList(tempele, "serviceSpeedBlaze");
+            NodeList bestLocationElements = getNodeList(tempele, "bestLocation");
+            //while()
+            
+            while(bestPizzaElements.getLength() > 0 && bestPizzaElements.item(0).hasChildNodes()) {
+              if(bestPizzaElements.getLength() > 0 && bestPizzaElements.item(0).hasChildNodes()) {
+                bestPizza = bestPizzaElements.item(0).removeChild(bestPizzaElements.item(0).getFirstChild()).getNodeValue();
+                ele = tempdoc.createElement("bestPizza");//makes element with name
+              } else {
+                bestPizza = null;
+              }
+            if (bestPizza != null) {
+                  //xml
+                  ele.appendChild(tempdoc.createTextNode(bestPizza));
+                  baseEle.appendChild(ele);
+              }
 
-         StreamResults file = new StreamResult(new File("location/entries.xml"));//makes new file
-         t.transform(source, file);//write data
-         */
+              if(manhattanElements.getLength() > 0 && manhattanElements.item(0).hasChildNodes()) {
+                serviceSpeedManhattan = manhattanElements.item(0).removeChild(manhattanElements.item(0).getFirstChild()).getNodeValue();
+                ele = tempdoc.createElement("serviceSpeedManhattan");//makes element with name
+              } else {
+                serviceSpeedManhattan = null;
+              }
+              if (serviceSpeedManhattan != null) {
+                  //xml
+                  ele.appendChild(doc.createTextNode(serviceSpeedManhattan));
+                  baseEle.appendChild(ele);
+              }
+              if(blazeElements.getLength() > 0 && blazeElements.item(0).hasChildNodes()) {
+                serviceSpeedBlaze = blazeElements.item(0).removeChild(blazeElements.item(0).getFirstChild()).getNodeValue();
+                ele = tempdoc.createElement("serviceSpeedBlaze");//makes element with name
+              } else {
+                serviceSpeedBlaze = null;
+              }
+              if (serviceSpeedBlaze != null) {
+                  //xml
+                  ele.appendChild(doc.createTextNode(serviceSpeedBlaze));
+                  baseEle.appendChild(ele);
+              }
+
+              if(bestLocationElements.getLength() > 0 && bestLocationElements.item(0).hasChildNodes()) {
+                bestLocation = bestLocationElements.item(0).removeChild(bestLocationElements.item(0).getFirstChild()).getNodeValue();
+                ele = tempdoc.createElement("bestLocation");//makes element with name
+              } else {
+                bestLocation = null;
+              }
+              if ( bestLocation != null) {
+                  //xml
+                  ele.appendChild(doc.createTextNode(bestLocation));
+                  baseEle.appendChild(ele);
+              }
+            }
+
+        } catch (ParserConfigurationException pce) {
+            System.out.println(pce.getMessage());
+        } catch (SAXException se) {
+            System.out.println(se.getMessage());
+        } catch (IOException ioe) {
+            System.err.println(ioe.getMessage());
+        }
+        }//end check if
+
 
          Map<String, String> data = new HashMap<String, String>();
 
@@ -91,7 +164,7 @@ public class echo extends HttpServlet{
                data.put(key, parameter);
                if(flag == 1){
                   //xml
-                  ele.appendChild(doc.createTextNode(" "));
+                  ele.appendChild(doc.createTextNode(""));
                   baseEle.appendChild(ele);
                }
                else{
@@ -106,7 +179,7 @@ public class echo extends HttpServlet{
                   parameter = "Please Select an option!";
                   data.put(key, parameter);
                   //xml
-                  ele.appendChild(doc.createTextNode(" "));//empty string
+                  ele.appendChild(doc.createTextNode(""));//empty string
                   baseEle.appendChild(ele);
                }
                else{
@@ -139,10 +212,10 @@ public class echo extends HttpServlet{
          // create string from xml tree
 
 
-           TransformerFactory factory = TransformerFactory.newInstance();
-           Transformer transformer = factory.newTransformer();
+          TransformerFactory factory = TransformerFactory.newInstance();
+          Transformer transformer = factory.newTransformer();
 
-           transformer.setOutputProperty(OutputKeys.INDENT, "yes");
+          transformer.setOutputProperty(OutputKeys.INDENT, "yes");
 
           StringWriter sw = new StringWriter();
           StreamResult result = new StreamResult(sw);
@@ -187,4 +260,10 @@ public class echo extends HttpServlet{
           out.close ();
 
       }
+      
+      private NodeList getNodeList(Element doc, String tag) {//added method
+         NodeList nl;
+         nl = doc.getElementsByTagName(tag);
+         return nl;
+  }
 }
