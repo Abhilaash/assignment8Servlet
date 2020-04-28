@@ -167,7 +167,7 @@ public class showXMLData extends HttpServlet{
     out.println("</p>");
     out.println("");
     int highestNum = 0;
-    for (String x : bestPizzaResponses.keys()) {
+    for (String x : bestPizzaResponses.keySet()) {
       if(bestPizzaResponses.get(x) > highestNum) {
         highestNum = bestPizzaResponses.get(x);
         bestPizza = x;
@@ -176,7 +176,7 @@ public class showXMLData extends HttpServlet{
 
     double averageWaitManhattan = 0;
     int totalCount = 0;
-    for (String x : manhattanSpeedResponses.keys()) {
+    for (String x : manhattanSpeedResponses.keySet()) {
         if(x.equals("fiveMinutesManhattan")) {
           averageWaitManhattan += (5 * manhattanSpeedResponses.get(x));
         }
@@ -196,7 +196,7 @@ public class showXMLData extends HttpServlet{
 
     double averageWaitBlaze = 0;
     totalCount = 0;
-    for (String x : manhattanSpeedResponses.keys()) {
+    for (String x : manhattanSpeedResponses.keySet()) {
         if(x.equals("fiveMinutesBlaze")) {
           averageWaitBlaze += (5 * blazeSpeedResponses.get(x));
         }
@@ -215,7 +215,7 @@ public class showXMLData extends HttpServlet{
     averageWaitManhattan = averageWaitBlaze / totalCount;
 
     highestNum = 0;
-    for (String x : bestLocationResponses.keys()) {
+    for (String x : bestLocationResponses.keySet()) {
       if(bestLocationResponses.get(x) > highestNum) {
         highestNum = bestLocationResponses.get(x);
         bestLocation = x;
