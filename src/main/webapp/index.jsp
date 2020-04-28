@@ -11,7 +11,7 @@
     var servletURL4 = window.location.origin + "/file";
     var servletURL5 = window.location.origin + "/attributeServlet";
     var servletURL6 = window.location.origin + "/echo";
-    var servletURL6 = window.location.origin + "/showXMLData";
+    var servletURL6 = window.location.origin + "/xmlData";
   </script>
 <title>First JSP</title>
 </head>
