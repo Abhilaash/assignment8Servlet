@@ -192,6 +192,7 @@ public class showXMLData extends HttpServlet{
     out.println("<body>");
     out.println("<p>");
     out.println("All of the information submitted on the <a href = \"https://swe432-assign8react.herokuapp.com\">React JS front end</a>");
+    out.println("<br>");
     out.println("<a href=\"javascript:history.go(0)\">click to refresh</a>");
     out.println("</p>");
     out.println("");
