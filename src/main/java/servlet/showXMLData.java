@@ -28,7 +28,6 @@ import javax.servlet.annotation.WebServlet;
 
 @WebServlet(name = "showXMLData", urlPatterns = {"/xmlData"})
 public class persistenceFile extends HttpServlet{
-  static enum Data {AGE, NAME, SEX};
   static String RESOURCE_FILE = "entries.xml";
   static final String VALUE_SEPARATOR = ";";
 
@@ -52,9 +51,15 @@ public class persistenceFile extends HttpServlet{
          throws ServletException, IOException{
      response.setContentType("text/html");
      PrintWriter out = response.getWriter();
-     PrintHead(out);
-     PrintBody(out, "", "", "", "");
-     PrintTail(out);
+     if(readXML(RESOURCE_FILE)) {
+       PrintHead(out);
+       PrintBody(out, entries);
+       PrintTail(out);
+     } else {
+       PrintHead(out);
+       PrintError(out);
+       PrintTail(out);
+     }
   }
 
   public boolean readXML(String xml) {
@@ -119,100 +124,39 @@ public class persistenceFile extends HttpServlet{
      out.println("<html>");
      out.println("");
      out.println("<head>");
-     out.println("<title>File Persistence Example</title>");
-     // Put the focus in the name field
-     out.println ("<script>");
-     out.println ("  function setFocus(){");
-     out.println ("    document.persist2file.NAME.focus();");
-     out.println ("  }");
-     out.println ("</script>");
+     out.println("<title>XML File Persistence</title>");
      out.println("</head>");
      out.println("");
   }
 
-  /** *****************************************************
-   *  Prints the <BODY> of the HTML page
-  ********************************************************* */
-  private void PrintBody (PrintWriter out, String name, String age, String sex, String error){
-     out.println("<body onLoad=\"setFocus()\">");
-     out.println("<p>");
-     out.println("A simple example that demonstrates how to persist data to a file");
-     out.println("</p>");
-
-     if(error != null && error.length() > 0){
-       out.println("<p style=\"color:red;\">Please correct the following and resubmit.</p>");
-       out.println("<ol>");
-       out.println(error);
-       out.println("</ol>");
-     }
-
-     out.print  ("<form name=\"persist2file\" method=\"post\"");
-     out.println(" action=\""+Domain+Path+Servlet+"\">");
-     out.println("");
-     out.println(" <table>");
-     out.println("  <tr>");
-     out.println("   <td>Name:</td>");
-     out.println("   <td><input type=\"text\" name=\""+Data.NAME.name()
-      +"\" value=\""+name+"\" size=30 required></td>");
-     out.println("  </tr>");
-     out.println("  <tr>");
-     out.println("   <td>Age:</td>");
-     out.println("   <td><input type=\"text\"  name=\""+Data.AGE.name()
-      +"\" oninput=\"this.value=this.value.replace(/[^0-9]/g,'');\" value=\""
-      +age+"\" size=3 required></td>");
-     out.println("  </tr>");
-
-     out.println("  <tr>"); //added in for exercise
-     out.println("   <td>Sex (gender):</td>");
-     out.println("   <td><input type=\"text\" name=\""+Data.SEX.name()
-      +"\" value=\""+sex+"\" size=30 required></td>");
-     out.println("  </tr>"); //~~~~~
-
-     out.println(" </table>");
-     out.println(" <br>");
-     out.println(" <br>");
-     out.println(" <input type=\"submit\" value=\"" + OperationAdd
-      + "\" name=\"Operation\">");
-     out.println(" <input type=\"reset\" value=\"Reset\" name=\"reset\">");
-     out.println("</form>");
-     out.println("");
-     out.println("</body>");
-  }
 
   /** *****************************************************
    *  Prints the <BODY> of the HTML page
   ********************************************************* */
-  private void PrintResponseBody (PrintWriter out, String resourcePath){
+  private void PrintBody (PrintWriter out, String resourcePath){
     out.println("<body onLoad=\"setFocus()\">");
     out.println("<p>");
-    out.println("A simple example that demonstrates how to persist data to a file");
+    out.println("All of the information submitted on the <a href = \"https://swe432-assign8react.herokuapp.com\">React JS front end</a>");
     out.println("</p>");
     out.println("");
     out.println(" <table>");
 
     try {
         out.println("  <tr>");
-        out.println("   <th>Name</th>");
-        out.println("   <th>Age</th>");
-        out.println("   <th>Sex(gender)</th>"); //added in for exercise
+        out.println("   <th>Best Pizza</th>");
+        out.println("   <th>Manhattan's Service Speed</th>");
+        out.println("   <th>Blaze Pizza's Service Speed</th>");
+        out.println("   <th>Favorite Food Place</th>");
         out.println("  </tr>");
-        File file = new File(resourcePath);
-        if(!file.exists()){
-          out.println("  <tr>");
-          out.println("   <td>No entries persisted yet.</td>");
-          out.println("  </tr>");
-          return;
-        }
 
-        BufferedReader bufferedReader = new BufferedReader(new FileReader(file));
-        String line;
-        while ((line = bufferedReader.readLine()) != null) {
-          String []  entry= line.split(VALUE_SEPARATOR);
-          out.println("  <tr>");
-          for(String value: entry){
-              out.println("   <td>"+value+"</td>");
+        for (int i = 0; i < entries.size(); i++) {
+          if(i % 4 == 0) {
+            out.println("  <tr>");
           }
-          out.println("  </tr>");
+          out.println("   <td>"+entries.get(index)+"</td>");
+          if(i % 4 == 0) {
+            out.println("  </tr>");
+          }
         }
         bufferedReader.close();
       } catch (FileNotFoundException ex) {
@@ -225,11 +169,29 @@ public class persistenceFile extends HttpServlet{
      out.println("</body>");
   }
 
+  private void PrintError (PrintWriter out) {
+    out.println("<body onLoad=\"setFocus()\">");
+    out.println("<p>");
+    out.println("There was an error getting all of the information submitted on the <a href = \"https://swe432-assign8react.herokuapp.com\">React JS front end</a>");
+    out.println("</p>");
+    out.println("</body>");
+  }
+
   /** *****************************************************
    *  Prints the bottom of the HTML page.
   ********************************************************* */
   private void PrintTail (PrintWriter out){
      out.println("");
      out.println("</html>");
+  }
+
+  private String getTextValue(String def, Element doc, String tag) {
+    String value = def;
+    NodeList nl;
+    nl = doc.getElementsByTagName(tag);
+    if (nl.getLength() > 0 && nl.item(0).hasChildNodes()) {
+        value = nl.item(0).getFirstChild().getNodeValue();
+    }
+    return value;
   }
 }
