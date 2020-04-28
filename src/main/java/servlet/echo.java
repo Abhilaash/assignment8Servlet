@@ -134,7 +134,7 @@ public class echo extends HttpServlet{
          t.setOutputProperty(OutputKeys.ENCODING, "UTF-8");
          DOMSource src = new DOMSource(doc);
 
-         StreamResult file = new StreamResult(new File("/entries.xml"));//makes new file
+         StreamResult file = new StreamResult(new FileOutputStream("/entries.xml"));//makes new file
          t.transform(src, file);//write data
       }catch (Exception e){
          //oops
