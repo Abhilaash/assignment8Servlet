@@ -12,6 +12,7 @@ import java.io.PrintWriter;
 import java.io.IOException;
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
+import java.util.HashMap;
 
 import javax.xml.parsers.*;
 import javax.xml.transform.*;
@@ -30,17 +31,16 @@ import javax.servlet.annotation.WebServlet;
 @WebServlet(name = "showXMLData", urlPatterns = {"/xmlData"})
 public class showXMLData extends HttpServlet{
   static String RESOURCE_FILE = "entries.xml";
-  static final String VALUE_SEPARATOR = ";";
-
-  static String Domain  = "";
-  static String Path    = "/";
-  static String Servlet = "xmlData";
 
   private String bestPizza = null;
   private String serviceSpeedManhattan = null;
   private String serviceSpeedBlaze = null;
   private String bestLocation = null;
   private ArrayList<String> entries;
+  private HashMap<String, Integer> bestPizzaResponses;
+  private HashMap<String, Integer> manhattanSpeedResponses;
+  private HashMap<String, Integer> blazeSpeedResponses;
+  private HashMap<String, Integer> bestLocationResponses;
 
 
   /** *****************************************************
@@ -65,6 +65,7 @@ public class showXMLData extends HttpServlet{
 
   public boolean readXML(String xml) {
         entries = new ArrayList<String>();
+
         Document dom;
         // Make an  instance of the DocumentBuilderFactory
         DocumentBuilderFactory dbf = DocumentBuilderFactory.newInstance();
@@ -79,32 +80,49 @@ public class showXMLData extends HttpServlet{
 
             bestPizza = getTextValue(bestPizza, doc, "bestPizza");
             if (bestPizza != null) {
-                if (!bestPizza.isEmpty())
+                if (!bestPizza.isEmpty()) {
                     entries.add(bestPizza);
+                    if(bestPizzaResponses.contains(bestPizza)) {
+                      bestPizzaResponses.put(bestPizza, bestPizzaResponses.get(bestPizza) + 1);
+                    }
+                  }
                 else
                     entries.add("\t");
             }
             serviceSpeedManhattan = getTextValue(serviceSpeedManhattan, doc, "serviceSpeedManhattan");
             if (serviceSpeedManhattan != null) {
-                if (!serviceSpeedManhattan.isEmpty())
+                if (!serviceSpeedManhattan.isEmpty()) {
                     entries.add(serviceSpeedManhattan);
+                    if(manhattanSpeedResponses.contains(serviceSpeedManhattan)) {
+                      manhattanSpeedResponses.put(serviceSpeedManhattan, manhattanSpeedResponses.get(serviceSpeedManhattan) + 1);
+                    }
+                }
                 else
                     entries.add("\t");
             }
             serviceSpeedBlaze = getTextValue(serviceSpeedBlaze, doc, "serviceSpeedBlaze");
             if (serviceSpeedBlaze != null) {
-                if (!serviceSpeedBlaze.isEmpty())
+                if (!serviceSpeedBlaze.isEmpty()) {
                     entries.add(serviceSpeedBlaze);
+                    if(blazeSpeedResponses.contains(serviceSpeedBlaze)) {
+                      blazeSpeedResponses.put(serviceSpeedBlaze, blazeSpeedResponses.get(serviceSpeedBlaze) + 1);
+                    }
+                }
                 else
                     entries.add("\t");
             }
             bestLocation = getTextValue(bestLocation, doc, "bestLocation");
             if ( bestLocation != null) {
-                if (!bestLocation.isEmpty())
+                if (!bestLocation.isEmpty()) {
                     entries.add(bestLocation);
+                    if(bestLocationResponses.contains(bestLocation)) {
+                      bestLocationResponses.put(bestLocation, bestLocationResponses.get(bestLocation) + 1);
+                    }
+                }
                 else
                     entries.add("\t");
             }
+
             return true;
 
         } catch (ParserConfigurationException pce) {
@@ -140,6 +158,67 @@ public class showXMLData extends HttpServlet{
     out.println("All of the information submitted on the <a href = \"https://swe432-assign8react.herokuapp.com\">React JS front end</a>");
     out.println("</p>");
     out.println("");
+    int highestNum = 0;
+    for (String x : bestPizzaResponses) {
+      if(bestPizzaResponses.get(x) > highestNum) {
+        highestNum = bestPizzaResponses.get(x);
+        bestPizza = x;
+      }
+    }
+
+    double averageWaitManhattan = 0;
+    int totalCount = 0;
+    for (String x : manhattanSpeedResponses) {
+        if(x.equals("fiveMinutesManhattan")) {
+          averageWaitManhattan += (5 * manhattanSpeedResponses.get(x));
+        }
+        if(x.equals("tenMinutesManhattan")) {
+          averageWaitManhattan += (10 * manhattanSpeedResponses.get(x));
+        }
+        if(x.equals("fifteenMinutesManhattan")) {
+          averageWaitManhattan += (15 * manhattanSpeedResponses.get(x));
+        }
+        if(x.equals("thirtyMinutesManhattan")) {
+          averageWaitManhattan += (30 * manhattanSpeedResponses.get(x));
+        }
+
+        totalCount += manhattanSpeedResponses.get(x);
+    }
+    averageWaitManhattan = averageWaitManhattan / totalCount;
+
+    double averageWaitBlaze = 0;
+    totalCount = 0;
+    for (String x : manhattanSpeedResponses) {
+        if(x.equals("fiveMinutesBlaze")) {
+          averageWaitBlaze += (5 * blazeSpeedResponses.get(x));
+        }
+        if(x.equals("tenMinutesBlaze")) {
+          averageWaitBlaze += (10 * blazeSpeedResponses.get(x));
+        }
+        if(x.equals("fifteenMinutesBlaze")) {
+          averageWaitBlaze += (15 * blazeSpeedResponses.get(x));
+        }
+        if(x.equals("thirtyMinutesBlaze")) {
+          averageWaitBlaze += (30 * blazeSpeedResponses.get(x));
+        }
+
+        totalCount += blazeSpeedResponses.get(x);
+    }
+    averageWaitManhattan = averageWaitBlaze / totalCount;
+
+    highestNum = 0;
+    for (String x : bestLocationResponses) {
+      if(bestLocationResponses.get(x) > highestNum) {
+        highestNum = bestLocationResponses.get(x);
+        bestLocation = x;
+      }
+    }
+
+    out.println(" <p> Best Place to get Pizza: " + bestPizza);
+    out.println(" <br>Average wait time at Manhattan: " + averageWaitManhattan);
+    out.println(" <br>Average wait time at Blaze: " + averageWaitBlaze);
+    out.println(" <br>Best Food Location: " + bestLocation + "<br></p>");
+
     out.println(" <table>");
 
     out.println("  <tr>");
