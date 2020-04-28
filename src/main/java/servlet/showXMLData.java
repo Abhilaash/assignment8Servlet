@@ -37,10 +37,10 @@ public class showXMLData extends HttpServlet{
   private String serviceSpeedBlaze = null;
   private String bestLocation = null;
   private ArrayList<String> entries;
-  private HashMap<String, Integer> bestPizzaResponses;
-  private HashMap<String, Integer> manhattanSpeedResponses;
-  private HashMap<String, Integer> blazeSpeedResponses;
-  private HashMap<String, Integer> bestLocationResponses;
+  private HashMap<String, Integer> bestPizzaResponses = new HashMap();
+  private HashMap<String, Integer> manhattanSpeedResponses = new HashMap();
+  private HashMap<String, Integer> blazeSpeedResponses = new HashMap();
+  private HashMap<String, Integer> bestLocationResponses = new HashMap();
 
 
   /** *****************************************************
