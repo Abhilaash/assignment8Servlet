@@ -102,7 +102,7 @@ public class showXMLData extends HttpServlet{
                       }
                     }
                   else
-                      entries.add("\t");
+                      entries.add(" ");
               }
 
               if(manhattanElements.getLength() > 0 && manhattanElements.item(0).hasChildNodes()) {
@@ -120,7 +120,7 @@ public class showXMLData extends HttpServlet{
                       }
                   }
                   else
-                      entries.add("\t");
+                      entries.add(" ");
               }
               if(blazeElements.getLength() > 0 && blazeElements.item(0).hasChildNodes()) {
                 serviceSpeedBlaze = blazeElements.item(0).removeChild(blazeElements.item(0).getFirstChild()).getNodeValue();
@@ -137,7 +137,7 @@ public class showXMLData extends HttpServlet{
                       }
                   }
                   else
-                      entries.add("\t");
+                      entries.add(" ");
               }
 
               if(bestLocationElements.getLength() > 0 && bestLocationElements.item(0).hasChildNodes()) {
@@ -155,7 +155,7 @@ public class showXMLData extends HttpServlet{
                       }
                   }
                   else
-                      entries.add("\t");
+                      entries.add(" ");
               }
             }
 
