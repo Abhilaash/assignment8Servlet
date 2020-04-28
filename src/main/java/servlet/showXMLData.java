@@ -252,7 +252,7 @@ public class showXMLData extends HttpServlet{
   }
 
   private void PrintError (PrintWriter out) {
-    out.println("<body onLoad=\"setFocus()\">");
+    out.println("<body>");
     out.println("<p>");
     out.println("There was an error getting all of the information submitted on the <a href = \"https://swe432-assign8react.herokuapp.com\">React JS front end</a>");
     out.println("</p>");
