@@ -68,16 +68,14 @@ public class echo extends HttpServlet{
             NodeList manhattanElements = getNodeList(tempele, "serviceSpeedManhattan");
             NodeList blazeElements = getNodeList(tempele, "serviceSpeedBlaze");
             NodeList bestLocationElements = getNodeList(tempele, "bestLocation");
-            System.out.println("Best Pizza Elements Length " + bestPizzaElements.getLength());
-            System.out.println(bestPizzaElements.toString());
             while(bestPizzaElements.getLength() > 0 && bestPizzaElements.item(0).hasChildNodes()) {
-              System.out.println("Hello1");
               if(bestPizzaElements.getLength() > 0 && bestPizzaElements.item(0).hasChildNodes()) {
+                System.out.println("Node value is " + bestPizzaElements.item(0).getNodeValue());
                 bestPizza = bestPizzaElements.item(0).removeChild(bestPizzaElements.item(0).getFirstChild()).getNodeValue();
+                System.out.println(bestPizza);
                 ele = tempdoc.createElement("bestPizza");//makes element with name
                 ele.appendChild(tempdoc.createTextNode(bestPizza));
                 baseEle.appendChild(ele);
-                System.out.println(bestPizza);
               } else {
                 bestPizza = null;
               }
