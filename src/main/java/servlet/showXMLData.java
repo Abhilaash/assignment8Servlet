@@ -86,11 +86,9 @@ public class showXMLData extends HttpServlet{
             NodeList manhattanElements = getNodeList(doc, "serviceSpeedManhattan");
             NodeList blazeElements = getNodeList(doc, "serviceSpeedBlaze");
             NodeList bestLocationElements = getNodeList(doc, "bestLocation");
-            System.out.println("There are this many items" + bestPizzaElements.getLength());
-            System.out.println("There are this many elements in item 0" + bestPizzaElements.item(0).getChildNodes().getLength());
-            while(bestPizzaElements.getLength() > 0 && bestPizzaElements.item(0).hasChildNodes()) {
-              if(bestPizzaElements.getLength() > 0 && bestPizzaElements.item(0).hasChildNodes()) {
-                bestPizza = bestPizzaElements.item(0).removeChild(bestPizzaElements.item(0).getFirstChild()).getNodeValue();
+            for(int x = 0; x < bestPizzaElements.getLength(); x++) {
+              if(bestPizzaElements.getLength() > x && bestPizzaElements.item(x).hasChildNodes()) {
+                bestPizza = bestPizzaElements.item(x).getFirstChild().getNodeValue();
               } else {
                 bestPizza = null;
               }
@@ -107,8 +105,8 @@ public class showXMLData extends HttpServlet{
                       entries.add(" ");
               }
 
-              if(manhattanElements.getLength() > 0 && manhattanElements.item(0).hasChildNodes()) {
-                serviceSpeedManhattan = manhattanElements.item(0).removeChild(manhattanElements.item(0).getFirstChild()).getNodeValue();
+              if(manhattanElements.getLength() > x && manhattanElements.item(x).hasChildNodes()) {
+                serviceSpeedManhattan = manhattanElements.item(x).getFirstChild().getNodeValue();
               } else {
                 serviceSpeedManhattan = null;
               }
@@ -124,8 +122,8 @@ public class showXMLData extends HttpServlet{
                   else
                       entries.add(" ");
               }
-              if(blazeElements.getLength() > 0 && blazeElements.item(0).hasChildNodes()) {
-                serviceSpeedBlaze = blazeElements.item(0).removeChild(blazeElements.item(0).getFirstChild()).getNodeValue();
+              if(blazeElements.getLength() > x && blazeElements.item(x).hasChildNodes()) {
+                serviceSpeedBlaze = blazeElements.item(x).getFirstChild().getNodeValue();
               } else {
                 serviceSpeedBlaze = null;
               }
@@ -142,8 +140,8 @@ public class showXMLData extends HttpServlet{
                       entries.add(" ");
               }
 
-              if(bestLocationElements.getLength() > 0 && bestLocationElements.item(0).hasChildNodes()) {
-                bestLocation = bestLocationElements.item(0).removeChild(bestLocationElements.item(0).getFirstChild()).getNodeValue();
+              if(bestLocationElements.getLength() > x && bestLocationElements.item(x).hasChildNodes()) {
+                bestLocation = bestLocationElements.item(x).getFirstChild().getNodeValue();
               } else {
                 bestLocation = null;
               }
