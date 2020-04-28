@@ -82,8 +82,10 @@ public class showXMLData extends HttpServlet{
             if (bestPizza != null) {
                 if (!bestPizza.isEmpty()) {
                     entries.add(bestPizza);
-                    if(bestPizzaResponses.contains(bestPizza)) {
+                    if(bestPizzaResponses.containsKey(bestPizza)) {
                       bestPizzaResponses.put(bestPizza, bestPizzaResponses.get(bestPizza) + 1);
+                    } else {
+                      bestPizzaResponses.put(bestPizza, 0);
                     }
                   }
                 else
@@ -93,8 +95,10 @@ public class showXMLData extends HttpServlet{
             if (serviceSpeedManhattan != null) {
                 if (!serviceSpeedManhattan.isEmpty()) {
                     entries.add(serviceSpeedManhattan);
-                    if(manhattanSpeedResponses.contains(serviceSpeedManhattan)) {
+                    if(manhattanSpeedResponses.containsKey(serviceSpeedManhattan)) {
                       manhattanSpeedResponses.put(serviceSpeedManhattan, manhattanSpeedResponses.get(serviceSpeedManhattan) + 1);
+                    } else {
+                      manhattanSpeedResponses.put(serviceSpeedManhattan, 1);
                     }
                 }
                 else
@@ -104,8 +108,10 @@ public class showXMLData extends HttpServlet{
             if (serviceSpeedBlaze != null) {
                 if (!serviceSpeedBlaze.isEmpty()) {
                     entries.add(serviceSpeedBlaze);
-                    if(blazeSpeedResponses.contains(serviceSpeedBlaze)) {
+                    if(blazeSpeedResponses.containsKey(serviceSpeedBlaze)) {
                       blazeSpeedResponses.put(serviceSpeedBlaze, blazeSpeedResponses.get(serviceSpeedBlaze) + 1);
+                    } else {
+                      blazeSpeedResponses.put(serviceSpeedBlaze, 1);
                     }
                 }
                 else
@@ -115,8 +121,10 @@ public class showXMLData extends HttpServlet{
             if ( bestLocation != null) {
                 if (!bestLocation.isEmpty()) {
                     entries.add(bestLocation);
-                    if(bestLocationResponses.contains(bestLocation)) {
+                    if(bestLocationResponses.containsKey(bestLocation)) {
                       bestLocationResponses.put(bestLocation, bestLocationResponses.get(bestLocation) + 1);
+                    } else {
+                      bestLocationResponses.put(bestLocation, 1);
                     }
                 }
                 else
@@ -159,7 +167,7 @@ public class showXMLData extends HttpServlet{
     out.println("</p>");
     out.println("");
     int highestNum = 0;
-    for (String x : bestPizzaResponses) {
+    for (String x : bestPizzaResponses.keys()) {
       if(bestPizzaResponses.get(x) > highestNum) {
         highestNum = bestPizzaResponses.get(x);
         bestPizza = x;
@@ -168,7 +176,7 @@ public class showXMLData extends HttpServlet{
 
     double averageWaitManhattan = 0;
     int totalCount = 0;
-    for (String x : manhattanSpeedResponses) {
+    for (String x : manhattanSpeedResponses.keys()) {
         if(x.equals("fiveMinutesManhattan")) {
           averageWaitManhattan += (5 * manhattanSpeedResponses.get(x));
         }
@@ -188,7 +196,7 @@ public class showXMLData extends HttpServlet{
 
     double averageWaitBlaze = 0;
     totalCount = 0;
-    for (String x : manhattanSpeedResponses) {
+    for (String x : manhattanSpeedResponses.keys()) {
         if(x.equals("fiveMinutesBlaze")) {
           averageWaitBlaze += (5 * blazeSpeedResponses.get(x));
         }
@@ -207,7 +215,7 @@ public class showXMLData extends HttpServlet{
     averageWaitManhattan = averageWaitBlaze / totalCount;
 
     highestNum = 0;
-    for (String x : bestLocationResponses) {
+    for (String x : bestLocationResponses.keys()) {
       if(bestLocationResponses.get(x) > highestNum) {
         highestNum = bestLocationResponses.get(x);
         bestLocation = x;
