@@ -27,6 +27,7 @@ import org.w3c.dom.*;
 
 @WebServlet(name = "echo", urlPatterns = {"/echo"})
 public class echo extends HttpServlet{
+  ArrayList<String> entries = new ArrayList();
   @Override
    protected void doPost  (HttpServletRequest req, HttpServletResponse res)
           throws ServletException, IOException{
@@ -44,91 +45,42 @@ public class echo extends HttpServlet{
      DocumentBuilderFactory dbf = DocumentBuilderFactory.newInstance();
      try{
          DocumentBuilder db = dbf.newDocumentBuilder();
-         doc = db.newDocument();
          Element baseEle = doc.createElement("Form");//root element
 
          //check if we already have information in the entries.xml, then proceed to extract and re-add the information
-         String bestPizza = null;//store prev information
-         String serviceSpeedManhattan = null;
-         String serviceSpeedBlaze = null;
-         String bestLocation = null;
+         if(readEntries("entries.xml")) {}
 
-         File check = new File("entries.xml");
-         if(check.exists()){//check if the file already exists
-            System.out.println("File exists");
-            DocumentBuilder tempdb = dbf.newDocumentBuilder();
-            Document tempdoc;
-            try {
-            // parse using the builder to get the DOM mapping of the
-            // XML file
-            tempdoc = tempdb.parse("entries.xml");
+           for (int i = 0 i < entries.size(); i++) {
+             if(i % 4 == 0) {
+               ele = doc.createElement("bestPizza");
+               ele.appendChild(doc.createTextNode(entries.get(i)));
+               baseEle.appendChild(ele);
+             }
 
-            Element tempele = tempdoc.getDocumentElement();
+             if(i % 4 == 1) {
+               ele = doc.createElement("serviceSpeedManhattan");
+               ele.appendChild(doc.createTextNode(entries.get(i)));
+               baseEle.appendChild(ele);
+             }
 
-            NodeList bestPizzaElements = getNodeList(tempele, "bestPizza");
-            NodeList manhattanElements = getNodeList(tempele, "serviceSpeedManhattan");
-            NodeList blazeElements = getNodeList(tempele, "serviceSpeedBlaze");
-            NodeList bestLocationElements = getNodeList(tempele, "bestLocation");
-            while(bestPizzaElements.getLength() > 0 && bestPizzaElements.item(0).hasChildNodes()) {
-              if(bestPizzaElements.getLength() > 0 && bestPizzaElements.item(0).hasChildNodes()) {
-                System.out.println("Node value is " + bestPizzaElements.item(0).getNodeType());
-                System.out.println("Is this being seen is value is " + bestPizzaElements.item(0).getFirstChild().getNodeValue());
-                bestPizza = bestPizzaElements.item(0).removeChild(bestPizzaElements.item(0).getFirstChild()).getNodeValue();
-                System.out.println("Breaks 1");
-                ele = tempdoc.createElement("bestPizza");//makes element with name
-                System.out.println("Breaks 2");
-                ele.appendChild(tempdoc.createTextNode(bestPizza));
-                System.out.println("Breaks 3");
-                baseEle.appendChild(ele);
-                System.out.println("Breaks 4");
-              } else {
-                bestPizza = null;
-              }
+             if(i % 4 == 2) {
+               ele = doc.createElement("serviceSpeedBlaze");
+               ele.appendChild(doc.createTextNode(entries.get(i)));
+               baseEle.appendChild(ele);
+             }
 
-              if(manhattanElements.getLength() > 0 && manhattanElements.item(0).hasChildNodes()) {
-                serviceSpeedManhattan = manhattanElements.item(0).removeChild(manhattanElements.item(0).getFirstChild()).getNodeValue();
-                ele = tempdoc.createElement("serviceSpeedManhattan");//makes element with name
-                ele.appendChild(tempdoc.createTextNode(serviceSpeedManhattan));
-                baseEle.appendChild(ele);
-                System.out.println(serviceSpeedManhattan);
-              } else {
-                serviceSpeedManhattan = null;
-              }
-
-              if(blazeElements.getLength() > 0 && blazeElements.item(0).hasChildNodes()) {
-                serviceSpeedBlaze = blazeElements.item(0).removeChild(blazeElements.item(0).getFirstChild()).getNodeValue();
-                ele = tempdoc.createElement("serviceSpeedBlaze");//makes element with name
-                ele.appendChild(tempdoc.createTextNode(serviceSpeedBlaze));
-                baseEle.appendChild(ele);
-                System.out.println(serviceSpeedBlaze);
-              } else {
-                serviceSpeedBlaze = null;
-              }
-
-              if(bestLocationElements.getLength() > 0 && bestLocationElements.item(0).hasChildNodes()) {
-                bestLocation = bestLocationElements.item(0).removeChild(bestLocationElements.item(0).getFirstChild()).getNodeValue();
-                ele = tempdoc.createElement("bestLocation");//makes element with name
-                ele.appendChild(tempdoc.createTextNode(bestLocation));
-                baseEle.appendChild(ele);
-                System.out.println(bestLocation);
-              } else {
-                bestLocation = null;
-              }
-            }
-
-          } /*catch (ParserConfigurationException pce) {
-              System.out.println(pce.getMessage());
-          }*/ catch (SAXException se) {
-              System.out.println(se.getMessage());
-          } catch (IOException ioe) {
-              System.err.println(ioe.getMessage());
-          }
-        }//end check if
-
+             if(i % 4 == 3) {
+               ele = doc.createElement("bestLocation");
+               ele.appendChild(doc.createTextNode(entries.get(i)));
+               baseEle.appendChild(ele);
+             }
+           }
+         }
 
          Map<String, String> data = new HashMap<String, String>();
 
          Map<String, String[]> parameterMap = req.getParameterMap();
+
          for (String key: parameterMap.keySet()) {
             int flag = 0;//flag if result is not valid
             ele = doc.createElement(key);//makes element with name of key
@@ -175,7 +127,6 @@ public class echo extends HttpServlet{
                   baseEle.appendChild(ele);
                }
             }
-         //data.put(key, parameter);
          }
 
 
@@ -250,5 +201,85 @@ public class echo extends HttpServlet{
       private NodeList getNodeList(Element doc, String tag) {//added method
          NodeList nl = doc.getElementsByTagName(tag);
          return nl;
-  }
+      }
+
+      private boolean readEntries(String filename) throws Exception e {
+        Document doc;
+        Element ele = null;
+        if(file.exists()){//check if the file already exists
+           System.out.println("File exists");
+           try {
+             // parse using the builder to get the DOM mapping of the
+             // XML file
+             DocumentBuilder db = dbf.newDocumentBuilder();
+             doc = db.parse(filename);
+
+             ele = doc.getDocumentElement();
+
+             NodeList bestPizzaElements = getNodeList(ele, "bestPizza");
+             NodeList manhattanElements = getNodeList(ele, "serviceSpeedManhattan");
+             NodeList blazeElements = getNodeList(ele, "serviceSpeedBlaze");
+             NodeList bestLocationElements = getNodeList(ele, "bestLocation");
+             String bestPizza = null;//store prev information
+             String serviceSpeedManhattan = null;
+             String serviceSpeedBlaze = null;
+             String bestLocation = null;
+
+             while(bestPizzaElements.getLength() > 0 && bestPizzaElements.item(0).hasChildNodes()) {
+               if(bestPizzaElements.getLength() > 0 && bestPizzaElements.item(0).hasChildNodes()) {
+                 System.out.println("Node value is " + bestPizzaElements.item(0).getNodeType());
+                 System.out.println("Is this being seen is value is " + bestPizzaElements.item(0).getFirstChild().getNodeValue());
+                 bestPizza = bestPizzaElements.item(0).removeChild(bestPizzaElements.item(0).getFirstChild()).getNodeValue();
+                 System.out.println("Breaks 1");
+                 ele = doc.createElement("bestPizza");//makes element with name
+                 System.out.println("Breaks 2");
+                 ele.appendChild(doc.createTextNode(bestPizza));
+                 System.out.println("Breaks 3");
+                 baseEle.appendChild(ele);
+                 System.out.println("Breaks 4");
+               } else {
+                 bestPizza = null;
+               }
+
+               if(manhattanElements.getLength() > 0 && manhattanElements.item(0).hasChildNodes()) {
+                 serviceSpeedManhattan = manhattanElements.item(0).removeChild(manhattanElements.item(0).getFirstChild()).getNodeValue();
+                 ele = doc.createElement("serviceSpeedManhattan");//makes element with name
+                 ele.appendChild(doc.createTextNode(serviceSpeedManhattan));
+                 baseEle.appendChild(ele);
+                 System.out.println(serviceSpeedManhattan);
+               } else {
+                 serviceSpeedManhattan = null;
+               }
+
+               if(blazeElements.getLength() > 0 && blazeElements.item(0).hasChildNodes()) {
+                 serviceSpeedBlaze = blazeElements.item(0).removeChild(blazeElements.item(0).getFirstChild()).getNodeValue();
+                 ele = doc.createElement("serviceSpeedBlaze");//makes element with name
+                 ele.appendChild(doc.createTextNode(serviceSpeedBlaze));
+                 baseEle.appendChild(ele);
+                 System.out.println(serviceSpeedBlaze);
+               } else {
+                 serviceSpeedBlaze = null;
+               }
+
+               if(bestLocationElements.getLength() > 0 && bestLocationElements.item(0).hasChildNodes()) {
+                 bestLocation = bestLocationElements.item(0).removeChild(bestLocationElements.item(0).getFirstChild()).getNodeValue();
+                 ele = doc.createElement("bestLocation");//makes element with name
+                 ele.appendChild(doc.createTextNode(bestLocation));
+                 baseEle.appendChild(ele);
+                 System.out.println(bestLocation);
+               } else {
+                 bestLocation = null;
+               }
+             }
+            return true;
+         } /*catch (ParserConfigurationException pce) {
+             System.out.println(pce.getMessage());
+         }*/ catch (SAXException se) {
+             System.out.println(se.getMessage());
+         } catch (IOException ioe) {
+             System.err.println(ioe.getMessage());
+         }
+       }
+       return false;
+      }
 }
