@@ -226,48 +226,38 @@ public class echo extends HttpServlet{
 
           while(bestPizzaElements.getLength() > 0 && bestPizzaElements.item(0).hasChildNodes()) {
              if(bestPizzaElements.getLength() > 0 && bestPizzaElements.item(0).hasChildNodes()) {
-                System.out.println("Node value is " + bestPizzaElements.item(0).getNodeType());
-                System.out.println("Is this being seen is value is " + bestPizzaElements.item(0).getFirstChild().getNodeValue());
+               System.out.println("Breaks 1");
                 bestPizza = bestPizzaElements.item(0).removeChild(bestPizzaElements.item(0).getFirstChild()).getNodeValue();
-                System.out.println("Breaks 1");
-                ele = doc.createElement("bestPizza");//makes element with name
                 System.out.println("Breaks 2");
-                ele.appendChild(doc.createTextNode(bestPizza));
+                entries.add(bestPizza);
                 System.out.println("Breaks 3");
-                baseEle.appendChild(ele);
-                System.out.println("Breaks 4");
              } else {
                 bestPizza = null;
+                entries.add(" ");
              }
 
              if(manhattanElements.getLength() > 0 && manhattanElements.item(0).hasChildNodes()) {
                 serviceSpeedManhattan = manhattanElements.item(0).removeChild(manhattanElements.item(0).getFirstChild()).getNodeValue();
-                ele = doc.createElement("serviceSpeedManhattan");//makes element with name
-                ele.appendChild(doc.createTextNode(serviceSpeedManhattan));
-                baseEle.appendChild(ele);
-                System.out.println(serviceSpeedManhattan);
+                entries.add(serviceSpeedManhattan);
              } else {
                 serviceSpeedManhattan = null;
+                entries.add(" ");
              }
 
              if(blazeElements.getLength() > 0 && blazeElements.item(0).hasChildNodes()) {
                 serviceSpeedBlaze = blazeElements.item(0).removeChild(blazeElements.item(0).getFirstChild()).getNodeValue();
-                ele = doc.createElement("serviceSpeedBlaze");//makes element with name
-                ele.appendChild(doc.createTextNode(serviceSpeedBlaze));
-                baseEle.appendChild(ele);
-                System.out.println(serviceSpeedBlaze);
+                entries.add(serviceSpeedBlaze);
              } else {
                 serviceSpeedBlaze = null;
+                entries.add(" ");
              }
 
              if(bestLocationElements.getLength() > 0 && bestLocationElements.item(0).hasChildNodes()) {
                 bestLocation = bestLocationElements.item(0).removeChild(bestLocationElements.item(0).getFirstChild()).getNodeValue();
-                ele = doc.createElement("bestLocation");//makes element with name
-                ele.appendChild(doc.createTextNode(bestLocation));
-                baseEle.appendChild(ele);
-                System.out.println(bestLocation);
+                entries.add(bestLocation);
              } else {
                 bestLocation = null;
+                entries.add(" ");
              }
           }
           return true;
