@@ -82,9 +82,6 @@ public class showXMLData extends HttpServlet{
             dom = db.parse(xml);
 
             Element doc = dom.getDocumentElement();
-            if (nl.getLength() > 0 && nl.item(0).hasChildNodes()) {
-                value = nl.item(0).getFirstChild().getNodeValue();
-            }
             NodeList<Element> bestPizzaElements = getNodeList(doc, "bestPizza");
             NodeList<Element> manhattanElements = getNodeList(doc, "serviceSpeedManhattan");
             NodeList<Element> blazeElements = getNodeList(doc, "serviceSpeedBlaze");
