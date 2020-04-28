@@ -45,8 +45,6 @@ public class echo extends HttpServlet{
       Element ele = null;
       DocumentBuilderFactory dbf = DocumentBuilderFactory.newInstance();
       try{
-         DocumentBuilder db = dbf.newDocumentBuilder();
-         Element baseEle = doc.createElement("Form");//root element
 
          //check if we already have information in the entries.xml, then proceed to extract and re-add the information
          if(readEntries("entries.xml")) {
@@ -77,6 +75,10 @@ public class echo extends HttpServlet{
                }
             }
          }
+
+         DocumentBuilder db = dbf.newDocumentBuilder();
+         doc = db.newDocument();
+         Element baseEle = doc.createElement("Form");//root element
 
          Map<String, String> data = new HashMap<String, String>();
 
@@ -205,12 +207,11 @@ public class echo extends HttpServlet{
    }
 
    private boolean readEntries(String filename) {
-      Document doc;
+      Document doc = null;
       Element ele = null;
        try {
            // parse using the builder to get the DOM mapping of the
            // XML file
-          DocumentBuilderFactory dbf = DocumentBuilderFactory.newInstance();
           DocumentBuilder db = dbf.newDocumentBuilder();
           doc = db.parse(filename);
 
