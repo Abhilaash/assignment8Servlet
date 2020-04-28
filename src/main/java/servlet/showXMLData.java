@@ -197,7 +197,7 @@ public class showXMLData extends HttpServlet{
 
     double averageWaitBlaze = 0;
     totalCount = 0;
-    for (String x : manhattanSpeedResponses.keySet()) {
+    for (String x : blazeSpeedResponses.keySet()) {
         if(x.equals("fiveMinutesBlaze")) {
           averageWaitBlaze += (5 * blazeSpeedResponses.get(x));
         }
