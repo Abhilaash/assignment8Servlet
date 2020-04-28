@@ -52,26 +52,15 @@ public class echo extends HttpServlet{
          String serviceSpeedManhattan = null;
          String serviceSpeedBlaze = null;
          String bestLocation = null;
-         HashMap<String, Integer> bestPizzaResponses;
-         HashMap<String, Integer> manhattanSpeedResponses;
-         HashMap<String, Integer> blazeSpeedResponses;
-         HashMap<String, Integer> bestLocationResponses;
-         bestPizzaResponses = new HashMap();
-         manhattanSpeedResponses = new HashMap();
-         blazeSpeedResponses = new HashMap();
-         bestLocationResponses = new HashMap();//~~
-         
+
          File check = new File("entries.xml");
          if(check.exists()){//check if the file already exists
-            
+
             Document tempdoc;
-            DocumentBuilderFactory tempdbf = DocumentBuilderFactory.newInstance();
             try {
-            // use the factory to take an instance of the document builder
-            DocumentBuilder tempdb = dbf.newDocumentBuilder();
             // parse using the builder to get the DOM mapping of the
             // XML file
-            tempdoc = tempdb.parse("entries.xml");
+            tempdoc = db.parse("entries.xml");
 
             Element tempele = tempdoc.getDocumentElement();
 
@@ -80,53 +69,42 @@ public class echo extends HttpServlet{
             NodeList blazeElements = getNodeList(tempele, "serviceSpeedBlaze");
             NodeList bestLocationElements = getNodeList(tempele, "bestLocation");
             //while()
-            
+
             while(bestPizzaElements.getLength() > 0 && bestPizzaElements.item(0).hasChildNodes()) {
               if(bestPizzaElements.getLength() > 0 && bestPizzaElements.item(0).hasChildNodes()) {
                 bestPizza = bestPizzaElements.item(0).removeChild(bestPizzaElements.item(0).getFirstChild()).getNodeValue();
                 ele = tempdoc.createElement("bestPizza");//makes element with name
+                ele.appendChild(tempdoc.createTextNode(bestPizza));
+                baseEle.appendChild(ele);
               } else {
                 bestPizza = null;
-              }
-            if (bestPizza != null) {
-                  //xml
-                  ele.appendChild(tempdoc.createTextNode(bestPizza));
-                  baseEle.appendChild(ele);
               }
 
               if(manhattanElements.getLength() > 0 && manhattanElements.item(0).hasChildNodes()) {
                 serviceSpeedManhattan = manhattanElements.item(0).removeChild(manhattanElements.item(0).getFirstChild()).getNodeValue();
                 ele = tempdoc.createElement("serviceSpeedManhattan");//makes element with name
+                ele.appendChild(doc.createTextNode(serviceSpeedManhattan));
+                baseEle.appendChild(ele);
               } else {
                 serviceSpeedManhattan = null;
               }
-              if (serviceSpeedManhattan != null) {
-                  //xml
-                  ele.appendChild(doc.createTextNode(serviceSpeedManhattan));
-                  baseEle.appendChild(ele);
-              }
+
               if(blazeElements.getLength() > 0 && blazeElements.item(0).hasChildNodes()) {
                 serviceSpeedBlaze = blazeElements.item(0).removeChild(blazeElements.item(0).getFirstChild()).getNodeValue();
                 ele = tempdoc.createElement("serviceSpeedBlaze");//makes element with name
+                ele.appendChild(doc.createTextNode(serviceSpeedBlaze));
+                baseEle.appendChild(ele);
               } else {
                 serviceSpeedBlaze = null;
-              }
-              if (serviceSpeedBlaze != null) {
-                  //xml
-                  ele.appendChild(doc.createTextNode(serviceSpeedBlaze));
-                  baseEle.appendChild(ele);
               }
 
               if(bestLocationElements.getLength() > 0 && bestLocationElements.item(0).hasChildNodes()) {
                 bestLocation = bestLocationElements.item(0).removeChild(bestLocationElements.item(0).getFirstChild()).getNodeValue();
                 ele = tempdoc.createElement("bestLocation");//makes element with name
+                ele.appendChild(doc.createTextNode(bestLocation));
+                baseEle.appendChild(ele);
               } else {
                 bestLocation = null;
-              }
-              if ( bestLocation != null) {
-                  //xml
-                  ele.appendChild(doc.createTextNode(bestLocation));
-                  baseEle.appendChild(ele);
               }
             }
 
@@ -260,7 +238,7 @@ public class echo extends HttpServlet{
           out.close ();
 
       }
-      
+
       private NodeList getNodeList(Element doc, String tag) {//added method
          NodeList nl;
          nl = doc.getElementsByTagName(tag);
