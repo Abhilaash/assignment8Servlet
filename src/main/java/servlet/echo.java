@@ -2,6 +2,8 @@ package servlet;
 
 import com.google.gson.Gson;
 
+import java.io.*;//added for lowercase
+
 import java.io.PrintWriter;
 import java.io.IOException;
 
@@ -14,6 +16,14 @@ import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
+
+//xml imports
+import javax.xml.parsers.*;
+import javax.xml.transform.*;
+import javax.xml.transform.dom.*;
+import javax.xml.transform.stream.*;
+import org.xml.sax.*;
+import org.w3c.dom.*;
 
 @WebServlet(name = "echo", urlPatterns = {"/echo"})
 public class echo extends HttpServlet{
@@ -28,48 +38,106 @@ public class echo extends HttpServlet{
 
      PrintWriter out = res.getWriter();
 
+     //xml stuffs
+     Document doc;
+     Element ele = null;
+     DocumentBuilderFactory dbf = DocumentBuilderFactory.newInstance();
+     try{
+         DocumentBuilder db = dbf.newDocumentBuilder();
+         doc = db.newDocument();
+         Element baseEle = doc.createElement("Form");//root element
+         /*
+         //create the data elements to place under root
+         ele = doc.createElement("");
+         ele.appendChild(doc.createTextNode());
+         baseEle.appendChild(ele);
+         
+         ele = doc.createElement("");
+         ele.appendChild(doc.createTextNode());
+         baseEle.appendChild(ele);
+         
+         doc.appendChild(baseEle);
+         
+         //output to file
+         Transformer t = TransformerFactory.newInstance().newTransformer();
+         t.setOutputPorperty(OutputKeys.INDENT, "yes");//indents
+         DOMSource src = new DOMSource(doc);
+         
+         StreamResults file = new StreamResult(new File("location/entries.xml"));//makes new file
+         t.transform(source, file);//write data
+         */   
 
-     String bestpizza = req.getParameter("bestPizza");
-     String[] bpresult = req.getParameterValues("bestPizza");
+         Map<String, String> data = new HashMap<String, String>();
 
-     String servicespeedm = req.getParameter("serviceSpeedManhattan");
-     String[] ssmresult = req.getParameterValues("serviceSpeedManhattan");
+         Map<String, String[]> parameterMap = req.getParameterMap();
+         for (String key: parameterMap.keySet()) {
+            int flag = 0;//flag if result is not valid
+            ele = doc.createElement(key);//makes element with name of key
+            if(key.equals("bestLocation")){ //input validation
+               String parameter = parameterMap.get(key)[0].toLowerCase();
+               if(parameter.equals("null")){
+                  parameter = "Please Select an option!";
+                  flag = 1
+               }
+               else if(parameter.length() > 15){
+                  parameter = "Cannot have more than 15 characters!";
+                  flag = 1
+               }
+               else if(parameter.contains("fuck") || parameter.contains("shit") || parameter.contains("hell") || parameter.contains("damn")){
+                  parameter = "Cannot have bad words!";
+                  flag = 1
+               }
+               else if(parameter.contains("gmu")){parameter = "G M U WHAAAAT!";}//fun secret phrase trigger!
+               data.put(key, parameter);
+               if(flag == 1){
+                  //xml
+                  ele.appendChild(doc.createTextNode());
+                  baseEle.appendChild(ele);
+               }
+               else{
+                  //xml
+                  ele.appendChild(doc.createTextNode(parameter));
+                  baseEle.appendChild(ele);
+               }
+            }
+            else{
+               String parameter = parameterMap.get(key)[0];
+               if(parameter.equals("null")){
+                  parameter = "Please Select an option!";
+                  data.put(key, parameter);
+                  //xml
+                  ele.appendChild(doc.createTextNode());//empty string
+                  baseEle.appendChild(ele);
+               }
+               else{
+                  data.put(key, parameter);
+                  //xml
+                  ele.appendChild(doc.createTextNode(parameter));
+                  baseEle.appendChild(ele);
+               }
+            }
+         //data.put(key, parameter);
+         }
 
-     String servicespeedb = req.getParameter("serviceSpeedBlaze");
-     String[] ssbresult = req.getParameterValues("serviceSpeedBlaze");
 
-     String bestloc = req.getParameter("bestLocation");
-     String[] blresult = req.getParameterValues("bestLocation");
-
-     Map<String, String> data = new HashMap<String, String>();
-
-      Map<String, String[]> parameterMap = req.getParameterMap();
-      for (String key: parameterMap.keySet()) {
-          String parameter = parameterMap.get(key)[0];
-          data.put(key, parameter);
+         out.print(new Gson().toJson(data));
+         out.flush();
+         out.close();
+         
+         //xml stuffs
+         doc.appendChild(baseEle);
+         
+         //output to file
+         Transformer t = TransformerFactory.newInstance().newTransformer();
+         t.setOutputPorperty(OutputKeys.INDENT, "yes");//indents
+         DOMSource src = new DOMSource(doc);
+         
+         StreamResults file = new StreamResult(new File("https://github.com/Abhilaash/assignment8Servlet/blob/master/src/main/java/servlet/entries.xml"));//makes new file
+         t.transform(source, file);//write data
+      }catch (Exception e){
+         //oops
       }
-
-     // data.put(bestpizza, bpresult[0]);
-     // data.put(servicespeedm, ssmresult[0]);
-     // data.put(servicespeedb, ssbresult[0]);
-     // data.put(bestloc, blresult[0]);
-
-     /*
-     out.println("Best pizza");
-     out.println(bestpizza);
-     out.println("Service Speed Manhattan");
-     out.println(servicespeedm);
-     out.println("Service Speed Blaze");
-     out.println(servicespeedb);
-     out.println("Best Location");
-     out.println(bestloc);
-     */
-
-     out.print(new Gson().toJson(data));
-     out.flush();
-     out.close();
     }
-
     @Override
      protected void doGet  (HttpServletRequest req, HttpServletResponse res)
             throws ServletException, IOException
