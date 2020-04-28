@@ -134,7 +134,7 @@ public class showXMLData extends HttpServlet{
   /** *****************************************************
    *  Prints the <BODY> of the HTML page
   ********************************************************* */
-  private void PrintBody (PrintWriter out, String resourcePath){
+  private void PrintBody (PrintWriter out, ArrayList<String> dataValues){
     out.println("<body onLoad=\"setFocus()\">");
     out.println("<p>");
     out.println("All of the information submitted on the <a href = \"https://swe432-assign8react.herokuapp.com\">React JS front end</a>");
@@ -142,29 +142,22 @@ public class showXMLData extends HttpServlet{
     out.println("");
     out.println(" <table>");
 
-    try {
-        out.println("  <tr>");
-        out.println("   <th>Best Pizza</th>");
-        out.println("   <th>Manhattan's Service Speed</th>");
-        out.println("   <th>Blaze Pizza's Service Speed</th>");
-        out.println("   <th>Favorite Food Place</th>");
-        out.println("  </tr>");
+    out.println("  <tr>");
+    out.println("   <th>Best Pizza</th>");
+    out.println("   <th>Manhattan's Service Speed</th>");
+    out.println("   <th>Blaze Pizza's Service Speed</th>");
+    out.println("   <th>Favorite Food Place</th>");
+    out.println("  </tr>");
 
-        for (int i = 0; i < entries.size(); i++) {
-          if(i % 4 == 0) {
-            out.println("  <tr>");
-          }
-          out.println("   <td>"+entries.get(i)+"</td>");
-          if(i % 4 == 0) {
-            out.println("  </tr>");
-          }
-        }
-        bufferedReader.close();
-      } catch (FileNotFoundException ex) {
-            ex.printStackTrace();
-        } catch (IOException ex) {
-            ex.printStackTrace();
-        }
+    for (int i = 0; i < dataValues.size(); i++) {
+      if(i % 4 == 0) {
+        out.println("  <tr>");
+      }
+      out.println("   <td>"+dataValues.get(i)+"</td>");
+      if(i % 4 == 0) {
+        out.println("  </tr>");
+      }
+    }
      out.println(" </table>");
      out.println("");
      out.println("</body>");
