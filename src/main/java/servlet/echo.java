@@ -55,7 +55,7 @@ public class echo extends HttpServlet{
 
          File check = new File("entries.xml");
          if(check.exists()){//check if the file already exists
-
+            System.out.println("File exists");
             Document tempdoc;
             try {
             // parse using the builder to get the DOM mapping of the
