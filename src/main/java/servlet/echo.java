@@ -128,33 +128,34 @@ public class echo extends HttpServlet{
          doc.appendChild(baseEle);
 
          //output to file
-         Transformer t = TransformerFactory.newInstance().newTransformer();
-         t.setOutputProperty(OutputKeys.INDENT, "yes");//indents
-         t.setOutputProperty(OutputKeys.METHOD, "xml");
-         t.setOutputProperty(OutputKeys.ENCODING, "UTF-8");
-         DOMSource src = new DOMSource(doc);
-
-         StreamResult file = new StreamResult(new FileOutputStream("/entries.xml"));//makes new file
-         t.transform(src, file);//write data
+         // Transformer t = TransformerFactory.newInstance().newTransformer();
+         // t.setOutputProperty(OutputKeys.INDENT, "yes");//indents
+         // t.setOutputProperty(OutputKeys.METHOD, "xml");
+         // t.setOutputProperty(OutputKeys.ENCODING, "UTF-8");
+         // DOMSource src = new DOMSource(doc);
+         //
+         // StreamResult file = new StreamResult(new FileOutputStream("/entries.xml"));//makes new file
+         // t.transform(src, file);//write data
          // create string from xml tree
 
-          //
-          //  TransformerFactory factory = TransformerFactory.newInstance();
-          //  Transformer transformer = factory.newTransformer();
-          //
-          //  transformer.setOutputProperty(OutputKeys.INDENT, "yes");
-          //
-          // StringWriter sw = new StringWriter();
-          // StreamResult result = new StreamResult(sw);
-          // DOMSource source = new DOMSource(doc);
-          // transformer.transform(source, result);
-          // String xmlString = sw.toString();
-          //
-          // File file = new File("entries.xml");
-          // BufferedWriter bw = new BufferedWriter(new OutputStreamWriter(new FileOutputStream(file)));
-          // bw.write(xmlString);
-          // bw.flush();
-          // bw.close();
+
+           TransformerFactory factory = TransformerFactory.newInstance();
+           Transformer transformer = factory.newTransformer();
+
+           transformer.setOutputProperty(OutputKeys.INDENT, "yes");
+
+          StringWriter sw = new StringWriter();
+          StreamResult result = new StreamResult(sw);
+          DOMSource source = new DOMSource(doc);
+          transformer.transform(source, result);
+          String xmlString = sw.toString();
+
+          File file = new File("entries.xml");
+          BufferedWriter bw = new BufferedWriter(new OutputStreamWriter(new FileOutputStream(file)));
+          bw.write(xmlString);
+          System.out.println(xmlString);
+          bw.flush();
+          bw.close();
       }catch (Exception e){
          //oops
       }
