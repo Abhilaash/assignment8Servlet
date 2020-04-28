@@ -27,7 +27,7 @@ import javax.servlet.http.HttpServletResponse;
 import javax.servlet.annotation.WebServlet;
 
 @WebServlet(name = "showXMLData", urlPatterns = {"/xmlData"})
-public class persistenceFile extends HttpServlet{
+public class showXMLData extends HttpServlet{
   static String RESOURCE_FILE = "entries.xml";
   static final String VALUE_SEPARATOR = ";";
 
