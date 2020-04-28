@@ -207,6 +207,8 @@ public class echo extends HttpServlet{
    private boolean readEntries(String filename) {
       Document doc = null;
       Element ele = null;
+      DocumentBuilderFactory dbf = DocumentBuilderFactory.newInstance();
+      
        try {
            // parse using the builder to get the DOM mapping of the
            // XML file
