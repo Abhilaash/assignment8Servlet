@@ -72,7 +72,7 @@ public class echo extends HttpServlet{
             while(bestPizzaElements.getLength() > 0 && bestPizzaElements.item(0).hasChildNodes()) {
               if(bestPizzaElements.getLength() > 0 && bestPizzaElements.item(0).hasChildNodes()) {
                 System.out.println("Node value is " + bestPizzaElements.item(0).getNodeType());
-                System.out.println("Value is value is " + bestPizzaElements.item(0).getFirstChild().getNodeValue());
+                System.out.println("Is this being seen is value is " + bestPizzaElements.item(0).getFirstChild().getNodeValue());
                 bestPizza = bestPizzaElements.item(0).removeChild(bestPizzaElements.item(0).getFirstChild()).getNodeValue();
                 System.out.println(bestPizza);
                 ele = tempdoc.createElement("bestPizza");//makes element with name
