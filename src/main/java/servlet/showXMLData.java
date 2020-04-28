@@ -52,15 +52,15 @@ public class showXMLData extends HttpServlet{
          throws ServletException, IOException{
      response.setContentType("text/html");
      PrintWriter out = response.getWriter();
-     if(readXML(out, RESOURCE_FILE)) {
+     readXML(out, RESOURCE_FILE);
        PrintHead(out);
        PrintBody(out, entries);
        PrintTail(out);
-     } else {
-       PrintHead(out);
-       PrintError(out);
-       PrintTail(out);
-     }
+     // } else {
+     //   PrintHead(out);
+     //   PrintError(out);
+     //   PrintTail(out);
+     // }
   }
 
   public boolean readXML(PrintWriter out, String xml) {
